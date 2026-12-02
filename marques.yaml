@@ -1,0 +1,197 @@
+# Radar : tes réglages et les boutiques suivies.
+# Pour retirer une marque : supprime sa ligne (ou mets un # devant).
+# Pour en ajouter une : copie une ligne, change le nom et le site.
+# « cote » sert à estimer la revente : prix barré × cote ≈ prix de revente constaté
+# (1.2 = se revend au-dessus du prix boutique, 0.3 = se revend mal). C'est une estimation.
+
+reglages:
+  taille_haut: XL          # hauts et vestes
+  taille_bas: null         # ex. W32 ou 42 ; vide = toutes les tailles dispo affichées
+  pointure: null           # ex. 43 ; vide = pas de chaussures dans « pour toi »
+  rayon: homme             # homme (homme + unisexe) ou tous
+  prix_max: 20             # rubrique principale « 20 € max »
+  presque_max: 40          # rubrique « presque »…
+  presque_remise_min: 50   # …avec au moins cette remise (en %)
+  revente_prix_max: 40     # au-dessus, on ne le propose pas en revente
+  revente_marge_min: 10    # marge estimée minimale, en euros
+  fuseau: Europe/Paris
+
+# Marques indé dont on guette les drops (et dont on lit aussi les petits prix).
+drops:
+  - {nom: Noclout, site: noclout.fr, pays: FR, cote: 0.6}
+  - {nom: Wasted Paris, site: wasted.fr, pays: FR, cote: 0.35}
+  - {nom: Hélas, site: www.helascaps.com, pays: FR, cote: 0.35}
+  - {nom: Bisous Skateboards, site: bisousskateboards.com, pays: FR, cote: 0.3}
+  - {nom: Avnier, site: avnier.com, pays: FR, cote: 0.35}
+  - {nom: Carne Bollente, site: carnebollente.com, pays: FR, cote: 0.35}
+  - {nom: Pas de Mer, site: pasdemer.com, pays: FR, cote: 0.3}
+  - {nom: Drôle de Monsieur, site: droledemonsieur.com, pays: FR, cote: 0.35}
+  - {nom: Études, site: etudes-studio.com, pays: FR, cote: 0.3}
+  - {nom: Homecore, site: homecore.com, pays: FR, cote: 0.3}
+  - {nom: Quotrell, site: quotrell.com, pays: FR, cote: 0.3}
+  - {nom: Wrung, site: wrung.fr, pays: FR, cote: 0.25}
+  - {nom: Bluemarble, site: bluemarbleparis.com, pays: FR, cote: 0.4}
+  - {nom: Museum Garments, site: museumgarments.com, pays: FR, cote: 0.3}
+  - {nom: Corteiz, site: corteiz.com, pays: UK, cote: 1.2, fuseau: Europe/London}
+  - {nom: Cole Buxton, site: colebuxton.com, pays: UK, cote: 0.5, fuseau: Europe/London}
+  - {nom: Represent, site: eu.representclo.com, pays: UK, cote: 0.5, fuseau: Europe/London}
+  - {nom: Daily Paper, site: dailypaperclothing.com, pays: NL, cote: 0.4}
+  - {nom: Patta, site: patta.nl, pays: NL, cote: 0.5}
+  - {nom: Olaf Hussein, site: olafhussein.com, pays: NL, cote: 0.35}
+  - {nom: Pop Trading Company, site: poptradingcompany.com, pays: NL, cote: 0.35}
+  - {nom: Filling Pieces, site: fillingpieces.com, pays: NL, cote: 0.3}
+  - {nom: Arte Antwerp, site: arte-antwerp.com, pays: BE, cote: 0.35}
+  - {nom: Polar Skate Co., site: polarskateco.com, pays: SE, cote: 0.5}
+  - {nom: Stüssy, site: eu.stussy.com, pays: US, cote: 0.6}
+  - {nom: Kith, site: eu.kith.com, pays: US, cote: 0.5, pages: 1}
+
+# Marques quali : on lit leurs soldes et leurs petits prix.
+quali:
+  - {nom: A.P.C., site: apc.fr, pays: FR, cote: 0.4}
+  - {nom: Arpenteur, site: arpenteur.fr, pays: FR, cote: 0.3}
+  - {nom: Armor Lux, site: armorlux.com, pays: FR, cote: 0.25}
+  - {nom: Balibaris, site: balibaris.com, pays: FR, cote: 0.25}
+  - {nom: Bleu de Paname, site: bleudepaname.com, pays: FR, cote: 0.3}
+  - {nom: Bonne Gueule, site: bonnegueule.fr, pays: FR, cote: 0.25}
+  - {nom: Dagobear, site: dagobear.com, pays: FR, cote: 0.2}
+  - {nom: Hast, site: www.hastparis.com, pays: FR, cote: 0.2}
+  - {nom: Le Slip Français, site: leslipfrancais.fr, pays: FR, cote: 0.2}
+  - {nom: Loom, site: www.loom.fr, pays: FR, cote: 0.2}
+  - {nom: Maison Labiche, site: maisonlabiche.com, pays: FR, cote: 0.2}
+  - {nom: Olow, site: olow.fr, pays: FR, cote: 0.25}
+  - {nom: Picture, site: www.picture-organic-clothing.com, pays: FR, cote: 0.3}
+  - {nom: Eden Park, site: www.eden-park.com, pays: FR, cote: 0.2}
+  - {nom: Rains, site: rains.com, pays: DK, cote: 0.35}
+  - {nom: Norse Projects, site: norseprojects.com, pays: DK, cote: 0.35}
+  - {nom: Colorful Standard, site: colorfulstandard.com, pays: DK, cote: 0.2}
+  - {nom: Armedangels, site: www.armedangels.com, pays: DE, cote: 0.2}
+  - {nom: Ecoalf, site: www.ecoalf.com, pays: ES, cote: 0.2}
+  - {nom: Obey, site: obeyclothing.eu, pays: US, cote: 0.25}
+  - {nom: Stan Ray, site: stanray.com, pays: UK, cote: 0.3}
+  - {nom: Universal Works, site: universalworks.co.uk, pays: UK, cote: 0.25}
+  - {nom: Uniqlo, site: www.uniqlo.com, pays: JP, cote: 0.2, plateforme: uniqlo}
+
+# Revendeurs multi-marques : on ne lit que leurs soldes, et seulement les marques de la liste « marques_quali ».
+revendeurs:
+  - {nom: Slam Jam, site: www.slamjam.com, pays: IT}
+  - {nom: Afew, site: de.afew-store.com, pays: DE}
+  - {nom: Asphaltgold, site: asphaltgold.com, pays: DE}
+  - {nom: Overkill, site: overkillshop.com, pays: DE}
+  - {nom: Sneakersnstuff, site: www.sneakersnstuff.com, pays: SE}
+  - {nom: Caliroots, site: www.caliroots.com, pays: SE}
+  - {nom: Footdistrict, site: www.footdistrict.com, pays: ES}
+  - {nom: Urbanstaroma, site: www.urbanstaroma.com, pays: IT}
+  - {nom: Starcow, site: starcowparis.com, pays: FR}
+  - {nom: The Next Door, site: thenextdoor.fr, pays: FR}
+  - {nom: Tenue de Nîmes, site: tenuedenimes.com, pays: NL}
+  - {nom: Kith (soldes), site: eu.kith.com, pays: US}
+  - {nom: Goodhood, site: goodhoodstore.com, pays: UK}
+  - {nom: Urban Industry, site: urbanindustry.co.uk, pays: UK}
+
+# Marques acceptées chez les revendeurs, avec leur cote de revente.
+# Plusieurs orthographes possibles, séparées par « | ».
+marques_quali:
+  "Carhartt WIP | Carhartt Work In Progress | Carhartt": 0.4
+  "Stüssy | Stussy": 0.6
+  "Patagonia": 0.5
+  "Arc'teryx | Arcteryx": 0.6
+  "The North Face | TNF": 0.4
+  "Norse Projects": 0.35
+  "A.P.C. | APC": 0.4
+  "Arte Antwerp | Arte": 0.35
+  "Pop Trading Company | Pop Trading": 0.35
+  "Patta": 0.5
+  "Dickies": 0.25
+  "Gramicci": 0.3
+  "Stan Ray": 0.3
+  "Universal Works": 0.25
+  "Edwin": 0.25
+  "Nudie Jeans | Nudie": 0.3
+  "Levi's | Levis": 0.3
+  "Champion": 0.2
+  "New Balance": 0.35
+  "Nike | Nike SB | Jordan": 0.35
+  "adidas | adidas Originals": 0.3
+  "Asics": 0.35
+  "Salomon": 0.45
+  "Stone Island": 0.5
+  "C.P. Company | CP Company": 0.45
+  "Polar Skate Co. | Polar Skate | Polar": 0.5
+  "Daily Paper": 0.4
+  "Represent": 0.5
+  "Aimé Leon Dore | Aime Leon Dore": 0.6
+  "Kith": 0.5
+  "Palace": 0.6
+  "Supreme": 0.7
+  "Our Legacy": 0.4
+  "Acne Studios": 0.45
+  "Wood Wood": 0.3
+  "Les Deux": 0.25
+  "Colorful Standard": 0.2
+  "Filling Pieces": 0.3
+  "Columbia": 0.25
+  "Fjällräven | Fjallraven": 0.35
+  "Helly Hansen": 0.3
+  "Barbour": 0.4
+  "Lacoste": 0.3
+  "Fred Perry": 0.3
+  "Polo Ralph Lauren | Ralph Lauren": 0.4
+  "Napapijri": 0.25
+  "Obey": 0.25
+  "HUF": 0.25
+  "Vans": 0.25
+  "Dr. Martens": 0.35
+  "Birkenstock": 0.4
+  "thisisneverthat": 0.35
+  "Butter Goods": 0.3
+  "Awake NY | Awake": 0.4
+  "Sporty & Rich": 0.4
+  "Satisfy": 0.4
+  "Pas Normal Studios": 0.4
+  "Snow Peak": 0.4
+  "And Wander": 0.4
+  "Goldwin": 0.4
+  "Nanga": 0.4
+  "Montbell | Mont-bell": 0.3
+  "Maison Kitsuné | Maison Kitsune": 0.35
+  "Ami Paris | AMI": 0.4
+  "Drôle de Monsieur | Drole de Monsieur": 0.35
+  "Carne Bollente": 0.35
+  "Hélas | Helas": 0.35
+  "Bisous Skateboards | Bisous": 0.3
+  "Wasted Paris": 0.35
+  "Études | Etudes": 0.3
+  "Homecore": 0.3
+  "Armor Lux | Armor-Lux": 0.25
+  "Saint James": 0.3
+  "Rains": 0.35
+  "Uniqlo": 0.2
+  "Mizuno": 0.3
+  "Hoka": 0.3
+  "On | On Running": 0.3
+  "Merrell": 0.25
+  "Reebok": 0.25
+  "Puma": 0.2
+  "Converse": 0.25
+  "Lee": 0.2
+  "Wrangler": 0.2
+  "Brain Dead": 0.45
+  "Cav Empt": 0.5
+  "Neighborhood": 0.45
+  "Wacko Maria": 0.5
+  "Beams Plus": 0.4
+  "Kapital": 0.5
+  "orSlow": 0.4
+  "Engineered Garments": 0.45
+  "Battenwear": 0.35
+  "Taion": 0.3
+  "Rassvet | PACCBET": 0.4
+  "Sunflower": 0.35
+  "Mfpen": 0.35
+  "Corridor": 0.35
+  "Noah": 0.45
+  "Quiet Golf": 0.35
+  "Pleasures": 0.35
+  "Market": 0.3
+  "Real Bad Man": 0.35
+  "Rhythm": 0.25
