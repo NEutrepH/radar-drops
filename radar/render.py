@@ -471,6 +471,7 @@ main,.foot{max-width:880px;margin:0 auto;padding:0 var(--pad)}
 .day-name{font:800 14px/1.1 var(--display);font-stretch:68%}
 .day-name small{display:block;font:500 12px/1.2 var(--texte);color:var(--gris)}
 .day--empty{padding:9px 0}
+.day--today.day--empty{padding:12px var(--pad)}
 .day--empty .day-num{font-size:34px;color:var(--pale)}
 .day--empty .day-name{color:var(--gris)}
 .day--empty.day--today .day-num{color:var(--encre)}
