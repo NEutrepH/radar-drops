@@ -3,11 +3,13 @@ from __future__ import annotations
 
 import argparse
 import json
+import os
 import re
 import sys
 import time
 import unicodedata
 from concurrent.futures import ThreadPoolExecutor, as_completed
+from concurrent.futures import TimeoutError as FuturesTimeout
 from datetime import datetime, timedelta
 from pathlib import Path
 
@@ -105,26 +107,45 @@ def run(args) -> int:
         return shopify.collect(fetcher, shop, prefs, rates, now, prev_stores.get(shop["key"]) or {}, vendor_filter=vf)
 
     print(f"Radar : {len(shops)} boutiques à lire…", flush=True)
-    with ThreadPoolExecutor(max_workers=args.workers) as ex:
-        futs = {ex.submit(work, s): s for s in shops}
-        mail_fut = None
-        if not args.no_mail:
-            mail_fut = ex.submit(mail.collect, shops, now, prev.get("mail_cache") or {})
-        done = 0
-        for f in as_completed(futs):
+
+    def failed(s: dict, status: str, note: str) -> dict:
+        return {"key": s["key"], "nom": s["nom"], "site": s["site"], "type": s["type"], "status": status, "note": note,
+                "items": [], "events": [], "new": [], "restocks": [], "upcoming": [], "insta": None, "count": 0, "state": {}}
+
+    # Pas de « with » : si une boutique reste coincée (réseau, Mac en veille), on ne l'attend pas au-delà de --deadline.
+    ex = ThreadPoolExecutor(max_workers=args.workers)
+    futs = {ex.submit(work, s): s for s in shops}
+    mail_fut = ex.submit(mail.collect, shops, now, prev.get("mail_cache") or {}) if not args.no_mail else None
+    done = 0
+    stuck = False
+    try:
+        for f in as_completed(futs, timeout=args.deadline):
             s = futs[f]
             try:
                 r = f.result()
             except Exception as e:  # filet de sécurité
-                r = {"key": s["key"], "nom": s["nom"], "site": s["site"], "type": s["type"], "status": "erreur",
-                     "note": f"{type(e).__name__}", "items": [], "events": [], "new": [], "restocks": [], "upcoming": [],
-                     "insta": None, "count": 0, "state": {}}
+                r = failed(s, "erreur", type(e).__name__)
             r["pays"] = s.get("pays")
             r["cote"] = s.get("cote")
             results.append(r)
             done += 1
             print(f"  [{done:>2}/{len(shops)}] {r['nom']:<22} {r['status']:<7} {len(r['items']):>4} articles  {len(r['events'])} annonce(s)  {r['note']}", flush=True)
-        mail_res = mail_fut.result() if mail_fut else {"status": "off", "note": "désactivé", "events": [], "ventes": [], "count": 0, "cache": {}}
+    except FuturesTimeout:
+        stuck = True
+        for f, s in futs.items():
+            if not f.done():
+                r = failed(s, "erreur", "trop lente, abandonnée pour ce matin")
+                r["pays"], r["cote"] = s.get("pays"), s.get("cote")
+                results.append(r)
+                print(f"  [--/{len(shops)}] {s['nom']:<22} trop lente, abandonnée", flush=True)
+    mail_res = {"status": "off", "note": "désactivé", "events": [], "ventes": [], "count": 0, "cache": {}}
+    if mail_fut is not None:
+        try:
+            mail_res = mail_fut.result(timeout=30 if stuck else max(30, args.deadline - (time.monotonic() - t0)))
+        except FuturesTimeout:
+            stuck = True
+            mail_res = {**mail_res, "status": "erreur", "note": "Gmail trop lent, abandonné pour ce matin"}
+    ex.shutdown(wait=not stuck, cancel_futures=True)
     print(f"  Mails : {mail_res['status']} — {mail_res['note']}", flush=True)
 
     # ---------- annonces ----------
@@ -222,6 +243,9 @@ def run(args) -> int:
         import webbrowser
 
         webbrowser.open((out_dir / "index.html").resolve().as_uri())
+    if stuck:  # une requête coincée ne doit pas empêcher le programme de se terminer
+        sys.stdout.flush()
+        os._exit(0)
     return 0
 
 
@@ -234,6 +258,7 @@ def main() -> int:
     ap.add_argument("--open", action="store_true", help="ouvrir la page à la fin")
     ap.add_argument("--workers", type=int, default=10)
     ap.add_argument("--delay", type=float, default=0.8, help="secondes entre deux requêtes sur un même site")
+    ap.add_argument("--deadline", type=float, default=720, help="secondes max pour lire toutes les boutiques")
     ap.add_argument("--now", help="faire comme si on était à cette date (tests)")
     return run(ap.parse_args())
 

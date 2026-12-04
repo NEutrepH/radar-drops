@@ -39,7 +39,7 @@ def collect(fetcher, shop: dict, prefs: dict, now, max_price: float = 40.0) -> d
             offset += 100
             if offset >= total:
                 break
-        for it in cands[:160]:
+        for it in cands[:110]:
             pid = it.get("productId")
             pg = it.get("priceGroup") or "00"
             name = it.get("name") or ""

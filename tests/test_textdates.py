@@ -25,6 +25,10 @@ class TestDates(unittest.TestCase):
         f = find_dates("Dropping December 6th, 6PM GMT", NOW)[0]
         self.assertEqual(f.as_datetime().hour, 19)  # 18h à Londres = 19h à Paris
 
+    def test_am_pm_avec_points(self):
+        self.assertEqual(first("Launch on December 10 at 11 a.m"), (date(2026, 12, 10), time(11, 0)))
+        self.assertEqual(first("drop Friday 6 p.m."), (date(2026, 12, 4), time(18, 0)))
+
     def test_jour_seul_et_relatif(self):
         self.assertEqual(first("drop samedi 18h"), (date(2026, 12, 5), time(18, 0)))
         self.assertEqual(first("restock demain 12h"), (date(2026, 12, 3), time(12, 0)))

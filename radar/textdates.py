@@ -86,7 +86,7 @@ RE_WDAY_ABBR = re.compile(rf"(?<!black )(?<!cyber )\b({_WDA})\b\.?(?=\s*\d)")
 
 RE_TIME_H = re.compile(r"(?<![\d:,.])([01]?\d|2[0-3])\s?h\s?([0-5]\d)?(?![\d])")
 RE_TIME_C = re.compile(r"(?<![\d:,.])([01]?\d|2[0-3]):([0-5]\d)(?![\d:])")
-RE_TIME_AP = re.compile(r"(?<![\d:,.])(1[0-2]|0?[1-9])(?::([0-5]\d))?\s?(am|pm)\b")
+RE_TIME_AP = re.compile(r"(?<![\d:,.])(1[0-2]|0?[1-9])(?::([0-5]\d))?\s?(am|pm|a\.m\.?|p\.m\.?)(?![a-z])")
 RE_TIME_WORD = re.compile(r"\b(midi|noon|minuit|midnight)\b")
 RE_TZ = re.compile(r"^\s*\(?\s*(" + _alt(TZ_WORDS) + r")\b")
 
@@ -161,7 +161,7 @@ def _time_at(s: str, pos: int, end_limit: int) -> tuple[time | None, str | None,
         h = int(m.group(1))
         mi = int(m.group(2)) if m.group(2) else 0
         if kind == "ap":
-            ap = m.group(3)
+            ap = m.group(3).replace(".", "")
             if ap == "pm" and h != 12:
                 h += 12
             if ap == "am" and h == 12:
